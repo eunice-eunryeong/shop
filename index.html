@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="일상에 바람을 더하는 작은 물건, 바람상점">
+    <title>바람상점</title>
+    <link rel="stylesheet" href="./style.css">
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header class="site-header" id="home">
+      <div class="header-inner">
+        <a class="brand" href="#home" aria-label="바람상점 홈">
+          <h1>바람상점</h1>
+        </a>
+        <button
+          class="nav-toggle"
+          id="nav-toggle"
+          type="button"
+          aria-label="메뉴 열기"
+          aria-expanded="false"
+          aria-controls="primary-navigation"
+        >
+          <span class="menu-icon" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+        <nav class="primary-navigation" id="primary-navigation" aria-label="주요 메뉴">
+          <a href="#home">홈</a>
+          <a href="#products">오늘의 물건</a>
+          <a href="#shop-info">상점 안내</a>
+        </nav>
+      </div>
+      <div class="hero-copy">
+        <p class="eyebrow">작은 일상에 기분 좋은 바람</p>
+        <p class="hero-title">오래 곁에 두고 싶은 물건</p>
+        <p class="intro">매일의 순간을 가볍고 기분 좋게 만들어 보세요.</p>
+      </div>
+    </header>
+
+    <main>
+      <section class="products-section" id="products" aria-labelledby="products-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">WIND SHOP SELECT</p>
+            <h2 id="products-heading">오늘의 물건</h2>
+          </div>
+          <p class="section-note">매일 쓰기 좋은 작은 기쁨</p>
+        </div>
+        <div id="product-list" class="product-grid" aria-live="polite">
+          <p class="status-message">상품을 불러오는 중입니다...</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="shop-info">
+      <p>바람상점 <span aria-hidden="true">·</span> 일상에 부는 좋은 바람</p>
+    </footer>
+  </body>
+</html>
