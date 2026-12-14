@@ -23,11 +23,18 @@ body {
 }
 
 .site-header {
+  position: sticky;
+  z-index: 10;
+  top: 0;
   padding: 0 24px;
   text-align: center;
-  background:
-    radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 80%), transparent 58%),
-    #e8eee5;
+  background: #e8eee5;
+  transition: background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.site-header.is-scrolled {
+  background: #fff;
+  box-shadow: 0 4px 18px rgba(39, 62, 49, 8%);
 }
 
 .header-inner {
@@ -56,7 +63,7 @@ body {
 .primary-navigation {
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: 24px;
 }
 
 .primary-navigation a {
@@ -69,6 +76,43 @@ body {
 
 .primary-navigation a:hover {
   color: #244b3b;
+}
+
+.product-search {
+  margin: 0;
+}
+
+.product-search input {
+  width: 180px;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid #dfe5dd;
+  border-radius: 10px;
+  background: #fff;
+  color: #23352e;
+  font: inherit;
+  font-size: 14px;
+}
+
+.product-search input::placeholder {
+  color: #879188;
+}
+
+.product-search input:focus-visible {
+  outline: 2px solid #426650;
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
 }
 
 .brand:focus-visible,
@@ -109,6 +153,10 @@ body {
 
 .hero-copy {
   padding: 64px 0 72px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 80%), transparent 58%),
+    #e8eee5;
+  text-align: center;
 }
 
 .eyebrow {
@@ -163,10 +211,94 @@ main {
   font-size: 14px;
 }
 
-.product-grid {
+.product-carousel {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 12px;
+}
+
+.carousel-viewport {
+  min-width: 0;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.product-track {
+  display: flex;
   gap: 20px;
+  transition: transform 300ms ease;
+  will-change: transform;
+}
+
+.product-track.is-resetting {
+  transition: none;
+}
+
+.product-track > .status-message {
+  flex: 0 0 100%;
+}
+
+.carousel-arrow {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  padding: 0 0 4px;
+  border: 1px solid #e8e9e1;
+  border-radius: 50%;
+  background: #fff;
+  color: #b0b2aa;
+  font: inherit;
+  font-size: 32px;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease;
+}
+
+.carousel-arrow:hover:not(:disabled) {
+  border-color: #b8c5b9;
+  background: #f8f8f3;
+  color: #426650;
+}
+
+.carousel-arrow:focus-visible {
+  outline: 2px solid #426650;
+  outline-offset: 3px;
+}
+
+.carousel-arrow:disabled {
+  cursor: not-allowed;
+  opacity: 45%;
+}
+
+.carousel-empty {
+  margin-top: 16px;
+}
+
+.product-track .product-slide {
+  flex: 0 0 calc((100% - 40px) / 3);
+  min-width: 0;
+}
+
+.product-track .product-slide[aria-hidden="true"] {
+  pointer-events: none;
+}
+
+.product-track .product-slide[data-product-id="P02"] .product-art {
+  background-position: 75% center;
+}
+
+.product-track .product-slide[data-product-id="P01"] .product-art {
+  background-image: url("../shop/images/mug_photo.jpg.png");
+}
+
+.product-track .product-slide[data-product-id="P02"] .product-art {
+  background-image: url("../shop/images/pouch_photo.jpg.png");
+}
+
+.product-track .product-slide[data-product-id="P03"] .product-art {
+  background-image: url("../shop/images/note_photo.jpg.png");
 }
 
 .product-card {
@@ -188,26 +320,6 @@ main {
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
-}
-
-.product-card:nth-child(2) .product-art {
-  background-position: 75% center;
-}
-
-.product-card:nth-child(3) .product-art {
-  background-position: center;
-}
-
-.product-card:nth-child(1) .product-art {
-  background-image: url("../shop/images/mug_photo.jpg.png");
-}
-
-.product-card:nth-child(2) .product-art {
-  background-image: url("../shop/images/pouch_photo.jpg.png");
-}
-
-.product-card:nth-child(3) .product-art {
-  background-image: url("../shop/images/note_photo.jpg.png");
 }
 
 .product-details {
@@ -313,8 +425,16 @@ main {
     padding: 12px 8px;
   }
 
+  .product-search {
+    padding: 8px 8px 4px;
+  }
+
+  .product-search input {
+    width: 100%;
+  }
+
   .hero-copy {
-    padding: 48px 0 56px;
+    padding: 48px 18px 56px;
   }
 
   main {
@@ -329,9 +449,19 @@ main {
     display: none;
   }
 
-  .product-grid {
-    grid-template-columns: 1fr;
-    gap: 14px;
+  .product-carousel {
+    grid-template-columns: 34px minmax(0, 1fr) 34px;
+    gap: 8px;
+  }
+
+  .carousel-arrow {
+    width: 34px;
+    height: 34px;
+    font-size: 28px;
+  }
+
+  .product-track .product-slide {
+    flex-basis: 100%;
   }
 
   .product-card {
@@ -347,6 +477,12 @@ main {
   .product-details {
     align-self: center;
     padding: 16px;
+  }
+}
+
+@media (min-width: 681px) and (max-width: 900px) {
+  .product-track .product-slide {
+    flex-basis: calc((100% - 20px) / 2);
   }
 }
 

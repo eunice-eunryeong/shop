@@ -32,14 +32,24 @@
           <a href="#home">홈</a>
           <a href="#products">오늘의 물건</a>
           <a href="#shop-info">상점 안내</a>
+          <form class="product-search" role="search">
+            <label class="visually-hidden" for="product-search">오늘의 물건 검색</label>
+            <input
+              id="product-search"
+              type="search"
+              placeholder="상품 검색"
+              autocomplete="off"
+            >
+          </form>
         </nav>
       </div>
-      <div class="hero-copy">
-        <p class="eyebrow">작은 일상에 기분 좋은 바람</p>
-        <p class="hero-title">오래 곁에 두고 싶은 물건</p>
-        <p class="intro">매일의 순간을 가볍고 기분 좋게 만들어 보세요.</p>
-      </div>
     </header>
+
+    <section class="hero-copy" aria-label="바람상점 소개">
+      <p class="eyebrow">작은 일상에 기분 좋은 바람</p>
+      <p class="hero-title">오래 곁에 두고 싶은 물건</p>
+      <p class="intro">매일의 순간을 가볍고 기분 좋게 만들어 보세요.</p>
+    </section>
 
     <main>
       <section class="products-section" id="products" aria-labelledby="products-heading">
@@ -50,9 +60,32 @@
           </div>
           <p class="section-note">매일 쓰기 좋은 작은 기쁨</p>
         </div>
-        <div id="product-list" class="product-grid" aria-live="polite">
-          <p class="status-message">상품을 불러오는 중입니다...</p>
+        <div class="product-carousel" role="region" aria-label="오늘의 물건 슬라이드">
+          <button
+            class="carousel-arrow"
+            id="previous-product"
+            type="button"
+            aria-label="이전 상품"
+            disabled
+          >
+            <span aria-hidden="true">‹</span>
+          </button>
+          <div class="carousel-viewport" id="product-viewport">
+            <div id="product-list" class="product-track" aria-live="polite">
+              <p class="status-message">상품을 불러오는 중입니다...</p>
+            </div>
+          </div>
+          <button
+            class="carousel-arrow"
+            id="next-product"
+            type="button"
+            aria-label="다음 상품"
+            disabled
+          >
+            <span aria-hidden="true">›</span>
+          </button>
         </div>
+        <p id="product-empty-state" class="status-message carousel-empty" role="status" hidden></p>
       </section>
     </main>
 
