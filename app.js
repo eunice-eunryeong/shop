@@ -1,14 +1,29 @@
-const productList = document.querySelector("#product-list");
+const productList = document.querySelector("#products");
 const productViewport = document.querySelector("#product-viewport");
 const searchInput = document.querySelector("#product-search");
 const searchForm = document.querySelector(".product-search");
 const previousButton = document.querySelector("#previous-product");
 const nextButton = document.querySelector("#next-product");
-const emptyState = document.querySelector("#product-empty-state");
+
+function getOrCreateMessageElement() {
+  let messageEl = document.querySelector("#message");
+  if (!messageEl) {
+    messageEl = document.createElement("p");
+    messageEl.id = "message";
+    messageEl.className = "status-message carousel-empty";
+    messageEl.setAttribute("role", "status");
+    const targetParent = productList?.closest(".products-section") || document.querySelector("main") || document.body;
+    targetParent.appendChild(messageEl);
+  }
+  return messageEl;
+}
+
+const message = getOrCreateMessageElement();
 let allProducts = [];
 let visibleProducts = [];
 let currentIndex = 0;
 let isAnimating = false;
+let isLooping = true;
 
 function setupStickyHeader() {
   const header = document.querySelector(".site-header");
@@ -71,21 +86,24 @@ function setTrackPosition() {
   productList.style.transform = `translateX(-${offset}px)`;
 }
 
-function renderCarousel(products) {
+function renderCarousel(products, loop = true) {
   visibleProducts = products;
-  currentIndex = products.length;
+  isLooping = loop;
+  currentIndex = loop ? products.length : 0;
   isAnimating = false;
-  previousButton.disabled = products.length === 0;
-  nextButton.disabled = products.length === 0;
-  emptyState.textContent = products.length === 0 ? "검색 결과가 없습니다." : "";
-  emptyState.hidden = products.length > 0;
+  previousButton.disabled = products.length === 0 || !loop;
+  nextButton.disabled = products.length === 0 || !loop;
+  productList.classList.toggle("is-search-results", !loop);
+  productList.dataset.resultCount = String(products.length);
   productList.classList.add("is-resetting");
 
   const slides = [];
-  for (let copyIndex = 0; copyIndex < 3; copyIndex += 1) {
+  const copyCount = loop ? 3 : 1;
+  for (let copyIndex = 0; copyIndex < copyCount; copyIndex += 1) {
     for (const product of products) {
-      const card = createProductCard(product);
-      card.setAttribute("aria-hidden", String(copyIndex !== 1));
+      const isClone = loop && copyIndex !== 1;
+      const card = createProductCard(product, isClone);
+      card.setAttribute("aria-hidden", String(isClone));
       slides.push(card);
     }
   }
@@ -100,7 +118,7 @@ function renderCarousel(products) {
 }
 
 function moveCarousel(direction) {
-  if (visibleProducts.length === 0 || isAnimating) {
+  if (!isLooping || visibleProducts.length === 0 || isAnimating) {
     return;
   }
 
@@ -137,16 +155,34 @@ function handleCarouselTransition(event) {
 
 function filterProducts(searchTerm) {
   const normalizedTerm = searchTerm.trim().toLocaleLowerCase("ko-KR");
-  const matches = allProducts.filter((product) =>
-    product.name.toLocaleLowerCase("ko-KR").includes(normalizedTerm)
-  );
-  renderCarousel(matches);
+  const matches = [];
+  const seenProductIds = new Set();
+
+  for (const product of allProducts) {
+    const productName = String(product.name ?? "");
+    if (!productName.toLocaleLowerCase("ko-KR").includes(normalizedTerm)) {
+      continue;
+    }
+
+    if (product.id !== undefined && seenProductIds.has(product.id)) {
+      continue;
+    }
+
+    if (product.id !== undefined) {
+      seenProductIds.add(product.id);
+    }
+    matches.push(product);
+  }
+
+  showMessage(matches.length === 0 ? "검색 결과가 없습니다." : "");
+  renderCarousel(matches, normalizedTerm.length === 0);
 }
 
-function createProductCard(product) {
-  const card = document.createElement("article");
+function createProductCard(product, isClone = false) {
+  const card = document.createElement("li");
   card.className = "product-card product-slide";
-  card.dataset.productName = product.name;
+  const productName = String(product.name ?? "");
+  card.dataset.productName = productName;
   card.dataset.productId = product.id;
 
   const art = document.createElement("div");
@@ -162,38 +198,62 @@ function createProductCard(product) {
 
   const name = document.createElement("h3");
   name.className = "product-name";
-  name.textContent = product.name;
+  name.textContent = productName;
 
   const price = document.createElement("p");
   price.className = "product-price";
   price.textContent = `${product.price.toLocaleString("ko-KR")}원`;
 
-  details.append(id, name, price);
+  const addButton = document.createElement("button");
+  addButton.className = "product-add-button";
+  addButton.type = "button";
+  addButton.textContent = `${productName} 담기`;
+  if (isClone) {
+    addButton.tabIndex = -1;
+  }
+
+  details.append(id, name, price, addButton);
   card.append(art, details);
   return card;
+}
+
+function showMessage(text) {
+  message.textContent = text;
 }
 
 async function showProducts() {
   try {
     const response = await fetch("./products.json");
     if (!response.ok) {
-      throw new Error(`상품 정보를 불러오지 못했습니다. (${response.status})`);
+      showMessage(`상품 데이터를 불러오지 못했습니다. (HTTP ${response.status})`);
+      renderCarousel([]);
+      return;
     }
 
     const products = await response.json();
     if (!Array.isArray(products)) {
-      throw new Error("상품 정보 형식이 올바르지 않습니다.");
+      showMessage("상품 데이터 형식이 올바르지 않습니다.");
+      renderCarousel([]);
+      return;
     }
 
-    allProducts = products;
+    allProducts = products.filter((product) =>
+      product !== null
+      && typeof product === "object"
+      && Number.isInteger(product.price)
+      && product.price >= 0
+    );
+    if (allProducts.length === 0) {
+      showMessage("등록된 상품이 없습니다.");
+      renderCarousel([]);
+      return;
+    }
+
     filterProducts(searchInput.value);
   } catch (error) {
     console.error("상품 목록을 표시하지 못했습니다.", error);
-    const message = document.createElement("p");
-    message.className = "status-message";
-    message.setAttribute("role", "alert");
-    message.textContent = "상품을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.";
-    productList.replaceChildren(message);
+    showMessage("상품 데이터를 불러오지 못했습니다.");
+    renderCarousel([]);
   }
 }
 
@@ -236,7 +296,9 @@ productViewport.addEventListener("pointercancel", () => {
 window.addEventListener("resize", setTrackPosition);
 
 searchInput.addEventListener("input", () => {
-  filterProducts(searchInput.value);
+  if (allProducts.length > 0) {
+    filterProducts(searchInput.value);
+  }
 });
 
 searchForm.addEventListener("submit", (event) => {

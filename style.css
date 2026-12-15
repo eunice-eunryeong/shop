@@ -226,17 +226,16 @@ main {
 
 .product-track {
   display: flex;
+  margin: 0;
+  padding: 0;
   gap: 20px;
+  list-style: none;
   transition: transform 300ms ease;
   will-change: transform;
 }
 
 .product-track.is-resetting {
   transition: none;
-}
-
-.product-track > .status-message {
-  flex: 0 0 100%;
 }
 
 .carousel-arrow {
@@ -276,9 +275,40 @@ main {
   margin-top: 16px;
 }
 
+.product-add-button {
+  margin-top: 14px;
+  padding: 9px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: #e8eee5;
+  color: #355d45;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+
+.product-add-button:hover {
+  background: #dce7da;
+}
+
+.product-add-button:focus-visible {
+  outline: 2px solid #426650;
+  outline-offset: 2px;
+}
+
 .product-track .product-slide {
   flex: 0 0 calc((100% - 40px) / 3);
   min-width: 0;
+}
+
+.product-track.is-search-results[data-result-count="1"] .product-slide {
+  flex-basis: 100%;
+}
+
+.product-track.is-search-results[data-result-count="2"] .product-slide {
+  flex-basis: calc((100% - 20px) / 2);
 }
 
 .product-track .product-slide[aria-hidden="true"] {
@@ -461,6 +491,10 @@ main {
   }
 
   .product-track .product-slide {
+    flex-basis: 100%;
+  }
+
+  .product-track.is-search-results[data-result-count="2"] .product-slide {
     flex-basis: 100%;
   }
 

@@ -52,7 +52,7 @@
     </section>
 
     <main>
-      <section class="products-section" id="products" aria-labelledby="products-heading">
+      <section class="products-section" aria-labelledby="products-heading">
         <div class="section-heading">
           <div>
             <p class="eyebrow">WIND SHOP SELECT</p>
@@ -71,9 +71,7 @@
             <span aria-hidden="true">‹</span>
           </button>
           <div class="carousel-viewport" id="product-viewport">
-            <div id="product-list" class="product-track" aria-live="polite">
-              <p class="status-message">상품을 불러오는 중입니다...</p>
-            </div>
+            <ul id="products" class="products product-track" aria-live="polite"></ul>
           </div>
           <button
             class="carousel-arrow"
@@ -85,7 +83,7 @@
             <span aria-hidden="true">›</span>
           </button>
         </div>
-        <p id="product-empty-state" class="status-message carousel-empty" role="status" hidden></p>
+        <p id="message" class="status-message carousel-empty" role="status">상품을 불러오는 중입니다...</p>
       </section>
     </main>
 
