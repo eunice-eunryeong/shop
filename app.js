@@ -1,5 +1,8 @@
+import { filterProducts as selectProducts } from "./search.js";
+
 const productList = document.querySelector("#products");
-const searchInput = document.querySelector("#product-search");
+const searchInput = document.querySelector("#search");
+const resetButton = document.querySelector("#reset");
 const searchForm = document.querySelector(".product-search");
 
 function getOrCreateMessageElement() {
@@ -16,7 +19,7 @@ function getOrCreateMessageElement() {
 }
 
 const message = getOrCreateMessageElement();
-let allProducts = [];
+let originalProducts;
 
 function setupStickyHeader() {
   const header = document.querySelector(".site-header");
@@ -66,31 +69,6 @@ function setupNavigation() {
   });
 }
 
-function filterProducts(searchTerm) {
-  const normalizedTerm = searchTerm.trim().toLocaleLowerCase("ko-KR");
-  const matches = [];
-  const seenProductIds = new Set();
-
-  for (const product of allProducts) {
-    const productName = String(product.name ?? "");
-    if (!productName.toLocaleLowerCase("ko-KR").includes(normalizedTerm)) {
-      continue;
-    }
-
-    if (product.id !== undefined && seenProductIds.has(product.id)) {
-      continue;
-    }
-
-    if (product.id !== undefined) {
-      seenProductIds.add(product.id);
-    }
-    matches.push(product);
-  }
-
-  showMessage(matches.length === 0 ? "검색 결과가 없습니다." : "");
-  productList.replaceChildren(...matches.map(createProductCard));
-}
-
 function createProductCard(product) {
   const card = document.createElement("li");
   card.className = "product-card";
@@ -131,6 +109,18 @@ function showMessage(text) {
   message.textContent = text;
 }
 
+function renderProducts(products) {
+  productList.replaceChildren(...products.map(createProductCard));
+}
+
+function updateSearchResults() {
+  const matches = selectProducts(originalProducts, searchInput.value);
+  showMessage(matches.length === 0
+    ? "검색 결과가 없습니다. 검색 초기화를 눌러 전체 상품을 보세요."
+    : "");
+  renderProducts(matches);
+}
+
 async function showProducts() {
   try {
     const response = await fetch("./products.json");
@@ -147,19 +137,19 @@ async function showProducts() {
       return;
     }
 
-    allProducts = products.filter((product) =>
+    originalProducts = products.filter((product) =>
       product !== null
       && typeof product === "object"
       && Number.isInteger(product.price)
       && product.price >= 0
     );
-    if (allProducts.length === 0) {
+    if (originalProducts.length === 0) {
       showMessage("등록된 상품이 없습니다.");
       productList.replaceChildren();
       return;
     }
 
-    filterProducts(searchInput.value);
+    updateSearchResults();
   } catch (error) {
     console.error("상품 목록을 표시하지 못했습니다.", error);
     showMessage("상품 데이터를 불러오지 못했습니다.");
@@ -168,8 +158,16 @@ async function showProducts() {
 }
 
 searchInput.addEventListener("input", () => {
-  if (allProducts.length > 0) {
-    filterProducts(searchInput.value);
+  if (originalProducts) {
+    updateSearchResults();
+  }
+});
+
+resetButton.addEventListener("click", () => {
+  searchInput.value = "";
+  if (originalProducts) {
+    showMessage("");
+    renderProducts(originalProducts);
   }
 });
 
