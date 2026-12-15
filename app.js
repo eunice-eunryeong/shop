@@ -1,9 +1,13 @@
 import { filterProducts as selectProducts } from "./search.js";
+import { addItem, removeItem, setQuantity } from "./cart.js";
 
 const productList = document.querySelector("#products");
+const cartList = document.querySelector("#cart");
+const summary = document.querySelector("#summary");
 const searchInput = document.querySelector("#search");
 const resetButton = document.querySelector("#reset");
 const searchForm = document.querySelector(".product-search");
+const state = { cart: [] };
 
 function getOrCreateMessageElement() {
   let messageEl = document.querySelector("#message");
@@ -113,6 +117,79 @@ function renderProducts(products) {
   productList.replaceChildren(...products.map(createProductCard));
 }
 
+function renderCart() {
+  summary.textContent = "";
+
+  if (state.cart.length === 0) {
+    const emptyItem = document.createElement("li");
+    emptyItem.textContent = "장바구니가 비어 있습니다.";
+    cartList.replaceChildren(emptyItem);
+    return;
+  }
+
+  const rows = state.cart.map((item) => {
+    const product = originalProducts.find((entry) => entry.id === item.productId);
+    const productName = String(product.name ?? "");
+    const row = document.createElement("li");
+    row.className = "cart-row";
+
+    const details = document.createElement("div");
+    details.className = "cart-item-details";
+
+    const name = document.createElement("span");
+    name.className = "cart-item-name";
+    name.textContent = productName;
+
+    const price = document.createElement("span");
+    price.className = "cart-item-price";
+    price.textContent = `${product.price.toLocaleString("ko-KR")}원`;
+
+    const quantityLabel = document.createElement("label");
+    const quantityInputId = `cart-quantity-${product.id}`;
+    quantityLabel.htmlFor = quantityInputId;
+    quantityLabel.textContent = `${productName} 수량`;
+
+    const quantityInput = document.createElement("input");
+    quantityInput.className = "cart-quantity-input";
+    quantityInput.id = quantityInputId;
+    quantityInput.type = "number";
+    quantityInput.min = "1";
+    quantityInput.max = "99";
+    quantityInput.step = "1";
+    quantityInput.value = String(item.quantity);
+    quantityInput.dataset.productId = item.productId;
+
+    const removeButton = document.createElement("button");
+    removeButton.className = "cart-remove-button";
+    removeButton.type = "button";
+    removeButton.dataset.productId = item.productId;
+    removeButton.textContent = `${productName} 삭제`;
+
+    details.append(name, price);
+    row.append(details, quantityLabel, quantityInput, removeButton);
+    return row;
+  });
+
+  cartList.replaceChildren(...rows);
+}
+
+function update(change) {
+  try {
+    state.cart = change();
+  } catch (error) {
+    console.error("장바구니를 변경하지 못했습니다.", error);
+    const errorMessage = error instanceof Error ? error.message : String(error);
+    showMessage(error instanceof RangeError
+      ? `${errorMessage} (1~99 사이의 정수만 입력할 수 있습니다)`
+      : errorMessage);
+    renderCart();
+    return;
+  }
+
+  showMessage("");
+  renderCart();
+}
+
 function updateSearchResults() {
   const matches = selectProducts(originalProducts, searchInput.value);
   showMessage(matches.length === 0
@@ -157,6 +234,40 @@ async function showProducts() {
   }
 }
 
+productList.addEventListener("click", (event) => {
+  if (!(event.target instanceof Element)) {
+    return;
+  }
+
+  const addButton = event.target.closest(".product-add-button");
+  const productCard = addButton?.closest(".product-card");
+  if (productCard) {
+    update(() => addItem(state.cart, productCard.dataset.productId));
+  }
+});
+
+cartList.addEventListener("change", (event) => {
+  if (!(event.target instanceof HTMLInputElement)
+    || !event.target.matches(".cart-quantity-input")) {
+    return;
+  }
+
+  const productId = event.target.dataset.productId;
+  const quantity = Number(event.target.value);
+  update(() => setQuantity(state.cart, productId, quantity));
+});
+
+cartList.addEventListener("click", (event) => {
+  if (!(event.target instanceof Element)) {
+    return;
+  }
+
+  const removeButton = event.target.closest(".cart-remove-button");
+  if (removeButton) {
+    update(() => removeItem(state.cart, removeButton.dataset.productId));
+  }
+});
+
 searchInput.addEventListener("input", () => {
   if (originalProducts) {
     updateSearchResults();
@@ -177,4 +288,5 @@ searchForm.addEventListener("submit", (event) => {
 
 setupStickyHeader();
 setupNavigation();
+renderCart();
 showProducts();
