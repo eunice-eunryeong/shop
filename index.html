@@ -60,30 +60,8 @@
           </div>
           <p class="section-note">매일 쓰기 좋은 작은 기쁨</p>
         </div>
-        <div class="product-carousel" role="region" aria-label="오늘의 물건 슬라이드">
-          <button
-            class="carousel-arrow"
-            id="previous-product"
-            type="button"
-            aria-label="이전 상품"
-            disabled
-          >
-            <span aria-hidden="true">‹</span>
-          </button>
-          <div class="carousel-viewport" id="product-viewport">
-            <ul id="products" class="products product-track" aria-live="polite"></ul>
-          </div>
-          <button
-            class="carousel-arrow"
-            id="next-product"
-            type="button"
-            aria-label="다음 상품"
-            disabled
-          >
-            <span aria-hidden="true">›</span>
-          </button>
-        </div>
-        <p id="message" class="status-message carousel-empty" role="status">상품을 불러오는 중입니다...</p>
+        <ul id="products" class="products" aria-live="polite"></ul>
+        <p id="message" class="status-message" role="status">상품을 불러오는 중입니다...</p>
       </section>
     </main>
 
