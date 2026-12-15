@@ -1,5 +1,5 @@
 import { filterProducts as selectProducts } from "./search.js";
-import { addItem, removeItem, setQuantity } from "./cart.js";
+import { addItem, removeItem, setQuantity, summarize } from "./cart.js";
 
 const productList = document.querySelector("#products");
 const cartList = document.querySelector("#cart");
@@ -118,7 +118,8 @@ function renderProducts(products) {
 }
 
 function renderCart() {
-  summary.textContent = "";
+  const { subtotal, shipping, payable } = summarize(state.cart, originalProducts ?? []);
+  summary.textContent = `소계 ${subtotal.toLocaleString("ko-KR")}원 · 배송비 ${shipping.toLocaleString("ko-KR")}원 · 합계 ${payable.toLocaleString("ko-KR")}원`;
 
   if (state.cart.length === 0) {
     const emptyItem = document.createElement("li");
