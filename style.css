@@ -218,9 +218,21 @@ textarea {
 }
 
 .hero-copy {
+  --hero-dim: rgba(18, 32, 26, 0.36);
+  position: relative;
+  z-index: 0;
   padding: 64px 0 72px;
   background: url("./images/hero_bg.png") no-repeat center / cover;
   text-align: center;
+}
+
+.hero-copy::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--hero-dim);
+  pointer-events: none;
 }
 
 .eyebrow {
