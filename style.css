@@ -273,15 +273,15 @@ main {
 }
 
 .products .product-card[data-product-id="P01"] .product-art {
-  background-image: url("../shop/images/mug_photo.jpg.png");
+  background-image: url("./images/mug_photo.png");
 }
 
 .products .product-card[data-product-id="P02"] .product-art {
-  background-image: url("../shop/images/pouch_photo.jpg.png");
+  background-image: url("./images/pouch_photo.png");
 }
 
 .products .product-card[data-product-id="P03"] .product-art {
-  background-image: url("../shop/images/note_photo.jpg.png");
+  background-image: url("./images/note_photo.png");
 }
 
 .product-card {

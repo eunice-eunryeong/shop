@@ -1,5 +1,6 @@
 import { filterProducts as selectProducts } from "./search.js";
 import { addItem, removeItem, setQuantity, summarize } from "./cart.js";
+import { loadCart, saveCart } from "./storage.js";
 
 const productList = document.querySelector("#products");
 const cartList = document.querySelector("#cart");
@@ -187,6 +188,15 @@ function update(change) {
     return;
   }
 
+  try {
+    saveCart(localStorage, state.cart);
+  } catch (error) {
+    console.error("장바구니를 저장하지 못했습니다.", error);
+    showMessage("장바구니를 저장하지 못했습니다.");
+    renderCart();
+    return;
+  }
+
   showMessage("");
   renderCart();
 }
@@ -228,6 +238,13 @@ async function showProducts() {
     }
 
     updateSearchResults();
+
+    const restoredCart = loadCart(localStorage, originalProducts);
+    state.cart = restoredCart.cart;
+    renderCart();
+    if (restoredCart.warning) {
+      showMessage(restoredCart.warning);
+    }
   } catch (error) {
     console.error("상품 목록을 표시하지 못했습니다.", error);
     showMessage("상품 데이터를 불러오지 못했습니다.");
