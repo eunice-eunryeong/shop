@@ -225,7 +225,7 @@ textarea {
 
 .eyebrow {
   margin: 0;
-  color: #718477;
+  color: #fff;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -233,7 +233,7 @@ textarea {
 
 .hero-title {
   margin: 12px 0 10px;
-  color: #244b3b;
+  color: #fff;
   font-size: clamp(29px, 5vw, 45px);
   font-weight: 600;
   letter-spacing: -2px;
@@ -241,7 +241,7 @@ textarea {
 
 .intro {
   margin: 0;
-  color: #68766d;
+  color: #fff;
   font-size: 16px;
 }
 
