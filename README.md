@@ -26,3 +26,29 @@ npm start
 ```sh
 npm test
 ```
+
+## 백엔드 API
+
+Node.js 22 이상에서 백엔드 의존성을 설치하고 실행합니다.
+
+```sh
+npm install
+cp .env.example .env
+npm run dev
+```
+
+기본 API 주소는 `http://localhost:3000`입니다. 프론트엔드 정적 서버는 별도 터미널에서 `npm run frontend`로 실행할 수 있습니다.
+
+백엔드는 `server/data/store.json`을 사용하는 JSON 저장소로 실행되며, Repository와 Service 계층으로 분리되어 있습니다. 추후 데이터베이스로 교체할 때 Repository 구현을 교체하면 됩니다.
+
+주요 엔드포인트:
+
+- `GET /api/products?q=키워드`
+- `GET /api/products/:id`
+- `POST /api/auth/register`, `POST /api/auth/login`
+- `GET/PUT /api/users/me`, `PUT /api/users/me/address`
+- `GET /api/cart`, `POST /api/cart/items`, `PUT/DELETE /api/cart/items/:productId`
+- `GET /api/wishlist`, `PUT /api/wishlist/:productId`
+- `POST /api/orders`, `GET /api/orders`, `GET /api/orders/:id`
+
+인증 API는 `Authorization: Bearer <token>` 헤더를 사용합니다. 모든 응답은 `{ ok, data, error }` 형식을 따릅니다.

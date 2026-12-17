@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>찜 목록 | 바람상점</title>
+    <link rel="icon" href="images/baram_favicon.png">
+    <link rel="stylesheet" href="./style.css">
+    <script type="module" src="./wishlist.js"></script>
+  </head>
+  <body>
+    <header class="site-header" id="home">
+      <div class="header-inner">
+        <h1 class="logo">
+          <a class="logo-img" href="./index.html"><span class="blind">바람상점</span></a>
+        </h1>
+        <div class="header-actions" aria-label="사용자 메뉴">
+          <a class="icon-action-btn" href="./purchase.html" aria-label="장바구니">
+            <img src="./images/common/shopping-bag-line.svg" alt="" aria-hidden="true">
+            <span class="cart-count-badge" aria-label="장바구니 상품 종류 0개" hidden>0</span>
+          </a>
+          <a class="icon-action-btn" href="./wishlist.html" aria-label="찜 목록">
+            <img src="./images/common/poker-hearts-line.svg" alt="" aria-hidden="true">
+          </a>
+          <button class="icon-action-btn" type="button" aria-label="회원">
+            <img src="./images/common/user-line.svg" alt="" aria-hidden="true">
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="subpage-main">
+      <section class="subpage-panel" aria-labelledby="wishlist-heading">
+        <h1 id="wishlist-heading">찜 목록</h1>
+        <ul id="wishlist-list" class="wishlist-grid"></ul>
+        <p id="wishlist-empty" class="status-message" hidden>찜한 상품이 없습니다.</p>
+      </section>
+    </main>
+  </body>
+</html>

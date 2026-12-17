@@ -1,0 +1,12 @@
+{
+  "users": [],
+  "carts": {},
+  "wishlists": {},
+  "orders": [],
+  "nextOrderNumber": 1,
+  "products": [
+    { "id": "P01", "name": "머그컵", "price": 12000, "stock": 50 },
+    { "id": "P02", "name": "에코백", "price": 18000, "stock": 30 },
+    { "id": "P03", "name": "노트", "price": 5000, "stock": 100 }
+  ]
+}

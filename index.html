@@ -23,46 +23,74 @@
   <body>
     <header class="site-header" id="home">
       <div class="header-inner">
-          <h1 class="logo">
-              <a class="logo-img" href="index.html">
-                <span class="blind">바람상점</span>
-              </a>
-            </h1>
-        <button
-          class="nav-toggle"
-          id="nav-toggle"
-          type="button"
-          aria-label="메뉴 열기"
-          aria-expanded="false"
-          aria-controls="primary-navigation"
-        >
-          <span class="menu-icon" aria-hidden="true">
-            <span></span>
-            <span></span>
-            <span></span>
-          </span>
-        </button>
-        <nav class="primary-navigation" id="primary-navigation" aria-label="주요 메뉴">
-          <a href="#products">오늘의 물건</a>
-          <a href="#shop-info">상점 안내</a>
-          <form class="product-search" role="search">
-            <label class="visually-hidden" for="search">오늘의 물건 검색</label>
-            <input
-              id="search"
-              type="search"
-              placeholder="상품 검색"
-              autocomplete="off"
-            >
-            <button id="reset" type="button">검색 초기화</button>
-          </form>
-        </nav>
+        <h1 class="logo">
+          <a class="logo-img" href="index.html">
+            <span class="blind">바람상점</span>
+          </a>
+        </h1>
+
+        <form class="product-search header-search" role="search">
+          <label class="visually-hidden" for="search">오늘의 물건 검색</label>
+          <input
+            id="search"
+            type="search"
+            placeholder="상품 검색"
+            autocomplete="off"
+          >
+          <button class="search-submit" type="submit" aria-label="검색">
+            <img src="./images/common/search-line.svg" alt="" aria-hidden="true">
+          </button>
+        </form>
+
+        <div class="header-actions" aria-label="사용자 메뉴">
+          <a class="icon-action-btn" href="./purchase.html" aria-label="장바구니">
+            <img src="./images/common/shopping-bag-line.svg" alt="" aria-hidden="true">
+            <span class="cart-count-badge" aria-label="장바구니 상품 종류 0개" hidden>0</span>
+          </a>
+          <a class="icon-action-btn" href="./wishlist.html" aria-label="찜 목록">
+            <img src="./images/common/poker-hearts-line.svg" alt="" aria-hidden="true">
+          </a>
+          <button class="icon-action-btn" type="button" aria-label="회원">
+            <img src="./images/common/user-line.svg" alt="" aria-hidden="true">
+          </button>
+          <button
+            class="nav-toggle"
+            id="nav-toggle"
+            type="button"
+            aria-label="메뉴 열기"
+            aria-expanded="false"
+            aria-controls="primary-navigation"
+          >
+            <span class="menu-icon" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+            </span>
+          </button>
+        </div>
       </div>
     </header>
 
+    <nav class="sub-gnb primary-navigation" id="primary-navigation" aria-label="주요 메뉴">
+      <div class="sub-gnb-inner">
+        <a href="#products">오늘의 물건</a>
+        <a href="#shop-info">상점 안내</a>
+      </div>
+    </nav>
+
     <div class="hero-copy" aria-label="바람상점 소개">
-      <p class="eyebrow">작은 일상에 기분 좋은 바람</p>
-      <p class="hero-title">오래 곁에 두고 싶은 물건</p>
-      <p class="intro">매일의 순간을 가볍고 기분 좋게 만들어 보세요.</p>
+      <div class="hero-content">
+        <p class="eyebrow">작은 일상에 기분 좋은 바람</p>
+        <p class="hero-title">오래 곁에 두고 싶은 물건</p>
+        <p class="intro">매일의 순간을 가볍고 기분 좋게 만들어 보세요.</p>
+      </div>
+      <a class="scroll-down" href="#products" aria-label="아래로 스크롤">
+        <svg class="double-arrow" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path d="M7 5.5L12 10.5L17 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M7 12.5L12 17.5L17 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="scroll-down-text">scroll down</span>
+      </a>
     </div>
 
     <main>
@@ -77,11 +105,6 @@
         <p id="message" class="status-message" role="status">상품을 불러오는 중입니다...</p>
         <p id="count"></p>
         <ul id="products" class="products" aria-live="polite"></ul>
-        <section class="cart-section" aria-labelledby="cart-heading">
-          <h2 id="cart-heading">장바구니</h2>
-          <ul id="cart"></ul>
-          <p id="summary"></p>
-        </section>
       </section>
     </main>
 

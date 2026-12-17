@@ -4,7 +4,15 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "npx http-server . -p 8080 -c-1",
-    "test": "node --test --test-reporter=spec"
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "frontend": "npx http-server . -p 8080 -c-1",
+    "test": "node --test --test-reporter=spec tests backend/tests",
+    "test:frontend": "node --test --test-reporter=spec tests"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^5.1.0"
   }
 }
