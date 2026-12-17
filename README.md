@@ -52,3 +52,5 @@ npm run dev
 - `POST /api/orders`, `GET /api/orders`, `GET /api/orders/:id`
 
 인증 API는 `Authorization: Bearer <token>` 헤더를 사용합니다. 모든 응답은 `{ ok, data, error }` 형식을 따릅니다.
+
+프론트엔드 회원 기능은 `user.html`에서 사용할 수 있습니다. 백엔드가 `http://localhost:3000`에서 실행 중일 때 회원가입, 로그인, 배송지 저장을 연동하며 JWT는 브라우저 저장소에 보관합니다.

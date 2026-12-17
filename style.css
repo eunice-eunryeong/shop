@@ -272,6 +272,90 @@ textarea {
   font-size: 18px;
 }
 
+.user-panel {
+  max-width: 620px;
+}
+
+.auth-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.auth-tabs button,
+.user-form button,
+.secondary-button {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid #dfe5dd;
+  border-radius: 8px;
+  background: #fff;
+  color: #355d45;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.auth-tabs button[aria-selected="true"],
+.user-form button {
+  background: #355d45;
+  color: #fff;
+}
+
+.user-form {
+  display: grid;
+  gap: 14px;
+}
+
+.user-form label {
+  display: grid;
+  gap: 6px;
+  color: #53665a;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.user-form input,
+.user-form textarea {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 12px;
+  border: 1px solid #dfe5dd;
+  border-radius: 8px;
+  background: #fff;
+  color: #23352e;
+  font-size: 14px;
+}
+
+.user-form textarea {
+  min-height: 88px;
+  resize: vertical;
+}
+
+.user-form button {
+  justify-self: start;
+}
+
+.address-form {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid #eef0ea;
+}
+
+.address-form h2,
+#account-name {
+  margin: 0;
+}
+
+.user-message {
+  min-height: 20px;
+  margin: 18px 0 0;
+  color: #355d45;
+}
+
+.user-message.is-error {
+  color: #9c3d32;
+}
+
 .sub-gnb {
   background: #f1f5ef;
   border-top: 1px solid rgba(113, 132, 119, 18%);
@@ -863,6 +947,7 @@ main {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>회원 | 바람상점</title>
+    <link rel="icon" href="images/baram_favicon.png">
+    <link rel="stylesheet" href="./style.css">
+    <script type="module" src="./user.js"></script>
+  </head>
+  <body>
+    <header class="site-header" id="home">
+      <div class="header-inner">
+        <h1 class="logo">
+          <a class="logo-img" href="./index.html"><span class="blind">바람상점</span></a>
+        </h1>
+        <div class="header-actions" aria-label="사용자 메뉴">
+          <a class="icon-action-btn" href="./purchase.html" aria-label="장바구니">
+            <img src="./images/common/shopping-bag-line.svg" alt="" aria-hidden="true">
+            <span class="cart-count-badge" aria-label="장바구니 상품 종류 0개" hidden>0</span>
+          </a>
+          <a class="icon-action-btn" href="./wishlist.html" aria-label="찜 목록">
+            <img src="./images/common/poker-hearts-line.svg" alt="" aria-hidden="true">
+          </a>
+          <a class="icon-action-btn" href="./user.html" aria-label="회원">
+            <img src="./images/common/user-line.svg" alt="" aria-hidden="true">
+          </a>
+        </div>
+      </div>
+    </header>
+    <main class="subpage-main">
+      <section class="subpage-panel user-panel">
+        <h1>회원</h1>
+        <div id="auth-section">
+          <div class="auth-tabs" role="tablist" aria-label="회원 기능">
+            <button id="login-tab" type="button" role="tab" aria-selected="true">로그인</button>
+            <button id="register-tab" type="button" role="tab" aria-selected="false">회원가입</button>
+          </div>
+          <form id="login-form" class="user-form">
+            <label>이메일<input name="email" type="email" required autocomplete="email"></label>
+            <label>비밀번호<input name="password" type="password" required autocomplete="current-password"></label>
+            <button type="submit">로그인</button>
+          </form>
+          <form id="register-form" class="user-form" hidden>
+            <label>이름<input name="name" autocomplete="name"></label>
+            <label>이메일<input name="email" type="email" required autocomplete="email"></label>
+            <label>비밀번호<input name="password" type="password" minlength="8" required autocomplete="new-password"></label>
+            <button type="submit">회원가입</button>
+          </form>
+        </div>
+        <section id="account-section" hidden>
+          <h2 id="account-name"></h2>
+          <button id="logout-button" class="secondary-button" type="button">로그아웃</button>
+          <form id="address-form" class="user-form address-form">
+            <h2>배송지</h2>
+            <label>받는 사람<input name="recipient" required></label>
+            <label>연락처<input name="phone" required></label>
+            <label>주소<textarea name="address" required></textarea></label>
+            <button type="submit">배송지 저장</button>
+          </form>
+        </section>
+        <p id="user-message" class="user-message" role="status"></p>
+      </section>
+    </main>
+  </body>
+</html>

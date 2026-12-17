@@ -1,12 +1,42 @@
 {
-  "users": [],
+  "users": [
+    {
+      "id": "c023c563-0814-4d34-872c-350ecc027200",
+      "email": "front-test@example.com",
+      "name": "??????",
+      "passwordHash": "f8674d00d97b6acc711152a46831a16b:c2b004008fa28f9a60abc98ec379d216ffd68bb98986364cce4111bc28fb1a5cd83447d2524b0a1ec6bfb83827444b63c2ac1e68bf00bb6d01aa508379073582",
+      "address": null
+    },
+    {
+      "id": "9360ac9d-0724-440a-9954-370c3a671b76",
+      "email": "eunice711@naver.com",
+      "name": "추은령",
+      "passwordHash": "b301cb022afe0c1d722386cc9f4993d0:2311aa402249e6e362ff66844b7117d7f96b6856a3d6e3addf6dfa4ade35aeb7c24e2b9b8b047c1390c64a23cf977489ade13ccfe736885fa84295689f3cf95e",
+      "address": null
+    }
+  ],
   "carts": {},
   "wishlists": {},
   "orders": [],
   "nextOrderNumber": 1,
   "products": [
-    { "id": "P01", "name": "머그컵", "price": 12000, "stock": 50 },
-    { "id": "P02", "name": "에코백", "price": 18000, "stock": 30 },
-    { "id": "P03", "name": "노트", "price": 5000, "stock": 100 }
+    {
+      "id": "P01",
+      "name": "머그컵",
+      "price": 12000,
+      "stock": 50
+    },
+    {
+      "id": "P02",
+      "name": "에코백",
+      "price": 18000,
+      "stock": 30
+    },
+    {
+      "id": "P03",
+      "name": "노트",
+      "price": 5000,
+      "stock": 100
+    }
   ]
 }
