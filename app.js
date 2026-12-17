@@ -1,5 +1,5 @@
 import { filterProducts as selectProducts } from "./search.js";
-import { addItem, removeItem, summarize } from "./cart.js";
+import { addItem, removeItem, setQuantity, summarize } from "./cart.js";
 import { loadCart, saveCart } from "./storage.js";
 
 const productList = document.querySelector("#products");
@@ -273,11 +273,8 @@ cartList.addEventListener("change", (event) => {
   }
 
   const productId = event.target.dataset.productId;
-  update(() => state.cart.map((item) =>
-    item.productId === productId
-      ? { ...item, quantity: parseInt(event.target.value, 10) }
-      : item
-  ));
+  const quantity = Number(event.target.value);
+  update(() => setQuantity(state.cart, productId, quantity));
 });
 
 cartList.addEventListener("click", (event) => {
